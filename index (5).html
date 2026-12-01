@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The North Pole Mission</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&display=swap">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="niceBar"></div>
+
+  <main class="frame">
+    <span class="spark s1">&#10022;</span>
+    <span class="spark s2">&#10022;</span>
+    <span class="spark s3">&#10022;</span>
+
+    <header class="hero">
+      <h1 class="site-title">The North Pole Mission</h1>
+      <div class="rule"><span></span><b>&#9752;</b><span></span></div>
+      <p class="sub">A weekly mission from Santa, delivered through his Hotline</p>
+    </header>
+
+    <section class="mission-card">
+      <div class="stamp" aria-hidden="true">&#127877;</div>
+      <div class="art" aria-hidden="true">
+        <span class="a-phone">&#9742;&#65039;</span>
+        <span class="a-milk">&#129371;</span>
+        <span class="a-cookie">&#127850;</span>
+      </div>
+      <div class="mission-copy">
+        <p class="eyebrow">Your Official Mission</p>
+        <h2>Get on Santa's Nice List!</h2>
+        <p>Every Sunday, families receive a new clue from Santa's Hotline.<br>
+           Each mission brings kids one step closer to Santa's Favorite Milk.</p>
+      </div>
+    </section>
+
+    <nav class="menu" aria-label="Main menu">
+      <a href="store-locator.html">
+        <span class="ico">&#129371;</span>
+        <span class="lbl">Find Santa's Favorite Milk</span>
+        <span class="hint">Snickerdoodle &amp; Chocolate Mint Cookie</span>
+      </a>
+      <a href="#" id="hotlineBtn" role="button">
+        <span class="ico">&#128222;</span>
+        <span class="lbl">Call the Hotline</span>
+        <span class="hint">Hear from Santa</span>
+      </a>
+      <a href="checklist.html">
+        <span class="ico">&#128220;</span>
+        <span class="lbl">Mission Checklist</span>
+        <span class="hint">Complete all 16 missions</span>
+      </a>
+      <a href="nice-list.html">
+        <span class="ico">&#127873;</span>
+        <span class="lbl">Santa's Nice List</span>
+        <span class="hint">See who made the list</span>
+      </a>
+      <a href="tracker.html">
+        <span class="ico">&#128759;</span>
+        <span class="lbl">Santa Tracker</span>
+        <span class="hint">Where is Santa now?</span>
+      </a>
+    </nav>
+
+    <div class="sleigh-line" aria-hidden="true">&#129420;&#129420;&#128759;</div>
+    <p class="dates">&#10022; 16 Sundays &bull; September 1 &ndash; December 25 &#10022;</p>
+  </main>
+
+  <!-- Hotline popup -->
+  <div class="modal" id="hotlineModal" role="dialog" aria-modal="true" aria-label="Santa's Hotline">
+    <div class="modal-box">
+      <button class="modal-close" id="hotlineClose" type="button" aria-label="Close">&times;</button>
+
+      <!-- Step 1: the phone -->
+      <div id="phoneView">
+        <div class="phone-circle">&#128222;</div>
+        <h2>Santa's Hotline</h2>
+        <p>Ring ring! Santa is on the line.</p>
+        <button class="btn" id="callBtn" type="button">Call the Hotline</button>
+      </div>
+
+      <!-- Step 2: the video (upload your video to the repo as hotline.mp4) -->
+      <div id="videoView" hidden>
+        <video id="hotlineVideo" controls playsinline preload="none">
+          <source src="hotline.mp4" type="video/mp4">
+          Your browser doesn't support video.
+        </video>
+        <p class="note" id="videoMissing" hidden>Santa's video isn't here yet. Upload a file named <b>hotline.mp4</b> to the site.</p>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+  <script>
+    (function () {
+      const modal = document.getElementById("hotlineModal");
+      const phoneView = document.getElementById("phoneView");
+      const videoView = document.getElementById("videoView");
+      const video = document.getElementById("hotlineVideo");
+
+      function openModal(e) {
+        if (e) e.preventDefault();
+        phoneView.hidden = false;
+        videoView.hidden = true;
+        modal.classList.add("open");
+        document.body.style.overflow = "hidden";
+      }
+      function closeModal() {
+        modal.classList.remove("open");
+        document.body.style.overflow = "";
+        video.pause();
+        try { video.currentTime = 0; } catch (err) {}
+      }
+
+      document.getElementById("hotlineBtn").addEventListener("click", openModal);
+      document.getElementById("hotlineClose").addEventListener("click", closeModal);
+      modal.addEventListener("click", function (e) { if (e.target === modal) closeModal(); });
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape" && modal.classList.contains("open")) closeModal();
+      });
+
+      document.getElementById("callBtn").addEventListener("click", function () {
+        phoneView.hidden = true;
+        videoView.hidden = false;
+        video.load();
+        video.play().catch(function () {});
+      });
+
+      video.querySelector("source").addEventListener("error", function () {
+        document.getElementById("videoMissing").hidden = false;
+      });
+    })();
+  </script>
+</body>
+</html>
