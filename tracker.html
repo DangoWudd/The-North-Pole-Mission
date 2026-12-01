@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Santa Tracker | The North Pole Mission</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&display=swap">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="niceBar"></div>
+
+  <main class="frame">
+    <h1 class="page-title">Santa Tracker</h1>
+    <p class="sub">Santa's sleigh is getting loaded up!</p>
+
+    <section class="tracker-top">
+      <div class="sleigh-card">
+        <svg viewBox="0 0 320 190" role="img" aria-label="Sleigh loaded with presents">
+          <defs>
+            <clipPath id="fillClip">
+              <rect id="clipRect" x="0" y="190" width="320" height="190"/>
+            </clipPath>
+          </defs>
+
+          <!-- empty sleigh (grey) -->
+          <g fill="#ecdcd0" stroke="#cdb3a5" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+            <path d="M50 70 L240 70 C250 70 258 62 262 50 C264 42 272 38 282 42 C280 80 262 112 226 118 L84 118 C62 118 52 98 50 70 Z"/>
+            <rect x="90" y="36" width="36" height="34"/>
+            <rect x="134" y="44" width="30" height="26"/>
+            <rect x="176" y="28" width="40" height="42"/>
+            <path d="M96 118 L88 168 M214 118 L222 168" fill="none" stroke-width="6"/>
+            <path d="M24 150 C24 165 44 168 64 168 L236 168 C286 168 300 140 296 114" fill="none" stroke-width="8"/>
+          </g>
+
+          <!-- loaded sleigh (red), revealed bottom-up by the clip -->
+          <g clip-path="url(#fillClip)" stroke-linejoin="round" stroke-linecap="round">
+            <path d="M50 70 L240 70 C250 70 258 62 262 50 C264 42 272 38 282 42 C280 80 262 112 226 118 L84 118 C62 118 52 98 50 70 Z" fill="#c8161d" stroke="#8e0f16" stroke-width="4"/>
+            <g stroke="#8e0f16" stroke-width="3">
+              <rect x="90" y="36" width="36" height="34" fill="#f0c14b"/>
+              <rect x="134" y="44" width="30" height="26" fill="#58b46f"/>
+              <rect x="176" y="28" width="40" height="42" fill="#f0c14b"/>
+            </g>
+            <g stroke="#c8161d" stroke-width="4" fill="none">
+              <path d="M108 36 V70 M90 53 H126"/>
+              <path d="M149 44 V70 M134 57 H164"/>
+              <path d="M196 28 V70 M176 49 H216"/>
+            </g>
+            <path d="M96 118 L88 168 M214 118 L222 168" fill="none" stroke="#8e0f16" stroke-width="6"/>
+            <path d="M24 150 C24 165 44 168 64 168 L236 168 C286 168 300 140 296 114" fill="none" stroke="#8e0f16" stroke-width="8"/>
+          </g>
+        </svg>
+        <div class="pct"><span id="pctText">0</span>% loaded</div>
+      </div>
+
+      <div class="countdown">
+        <h2>Countdown to Christmas Eve</h2>
+        <div class="days-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" id="daysBar">
+          <div class="fill" id="daysFill"></div>
+          <div class="txt" id="daysText"></div>
+        </div>
+      </div>
+    </section>
+
+    <div id="map" aria-label="Map showing Santa at the North Pole"></div>
+    <p class="where">&#128205; Santa is at his workshop at the North Pole</p>
+  </main>
+
+  <script src="script.js"></script>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script>
+    /* ===== EDIT THESE TWO NUMBERS ===== */
+    const SLEIGH_PERCENT = 80;   // how full the sleigh is
+    const DAYS_LEFT = 20;        // days until Christmas Eve
+    /* ================================== */
+
+    // Sleigh fills up (animated once on load)
+    (function () {
+      const rect = document.getElementById("clipRect");
+      const label = document.getElementById("pctText");
+      const H = 190;
+      let start = null;
+      function step(ts) {
+        if (start === null) start = ts;
+        const p = Math.min((ts - start) / 1400, 1);
+        const cur = SLEIGH_PERCENT * p;
+        rect.setAttribute("y", H * (1 - cur / 100));
+        label.textContent = Math.round(cur);
+        if (p < 1) requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+    })();
+
+    // Countdown bar
+    (function () {
+      const bar = document.getElementById("daysBar");
+      bar.setAttribute("aria-valuenow", SLEIGH_PERCENT);
+      document.getElementById("daysText").textContent =
+        DAYS_LEFT + (DAYS_LEFT === 1 ? " day" : " days") + " till Christmas Eve";
+      setTimeout(function () {
+        document.getElementById("daysFill").style.width = SLEIGH_PERCENT + "%";
+      }, 100);
+    })();
+
+    // Map
+    (function () {
+      const map = L.map("map", { worldCopyJump: true, minZoom: 1, scrollWheelZoom: false })
+        .setView([58, 0], 2);
+
+      L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+        maxZoom: 7,
+        attribution: "&copy; OpenStreetMap contributors"
+      }).addTo(map);
+
+      const icon = L.divIcon({
+        className: "",
+        html: '<div class="santa-pin">&#128759;&#127877;</div>',
+        iconSize: [80, 50],
+        iconAnchor: [40, 25]
+      });
+
+      L.marker([76, 0], { icon: icon })
+        .addTo(map)
+        .bindPopup("<b>Santa's Workshop</b><br>North Pole &mdash; loading the sleigh!");
+    })();
+  </script>
+</body>
+</html>

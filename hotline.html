@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Santa's Hotline | The North Pole Mission</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&display=swap">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="niceBar"></div>
+
+  <main class="frame narrow">
+    <h1 class="page-title">Santa's Hotline</h1>
+    <p class="sub">Ring ring! Santa has a message for you.</p>
+
+    <section class="phone-card">
+      <div class="ring" id="ring">&#128222;</div>
+      <p><button class="btn" id="answer" type="button">Answer the Hotline</button></p>
+
+      <!-- Upload your video to the repo as hotline.mp4 (same folder as this file) -->
+      <video id="hotlineVideo" controls playsinline preload="metadata">
+        <source src="hotline.mp4" type="video/mp4">
+        Your browser doesn't support video.
+      </video>
+
+      <p class="note" id="missing" hidden>Santa's video isn't here yet. Upload a file named <b>hotline.mp4</b> next to this page.</p>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+  <script>
+    (function () {
+      const video = document.getElementById("hotlineVideo");
+      const ring = document.getElementById("ring");
+      document.getElementById("answer").addEventListener("click", function () {
+        video.scrollIntoView({ behavior: "smooth", block: "center" });
+        video.play().catch(function () {});
+      });
+      video.addEventListener("play", function () { ring.style.animation = "none"; });
+      video.querySelector("source").addEventListener("error", function () {
+        document.getElementById("missing").hidden = false;
+      });
+    })();
+  </script>
+</body>
+</html>

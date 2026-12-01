@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Find Santa's Favorite Milk | The North Pole Mission</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&display=swap">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="niceBar"></div>
+
+  <main class="frame narrow">
+    <h1 class="page-title">Find Santa's Favorite Milk</h1>
+    <p class="sub">The Official Milk of the North Pole&trade; &mdash; by Shamrock Farms</p>
+
+    <section class="flavors">
+      <div class="flavor">
+        <span class="ico">&#127850;</span>
+        <h3>Snickerdoodle Cookie</h3>
+        <p>Cinnamon and sugar, just like a fresh-baked snickerdoodle.</p>
+      </div>
+      <div class="flavor">
+        <span class="ico">&#127811;</span>
+        <h3>Chocolate Mint Cookie</h3>
+        <p>Rich chocolate with a swirl of creamy mint.</p>
+      </div>
+    </section>
+
+    <section class="locator">
+      <label for="zip">Enter your ZIP code</label>
+      <input id="zip" type="text" inputmode="numeric" maxlength="5" placeholder="e.g. 80301" autocomplete="postal-code">
+
+      <div class="stores" id="stores">
+        <a href="#" data-store="Family Dollar" target="_blank" rel="noopener">
+          <span><strong>Family Dollar</strong><small>Nationwide</small></span><span class="go">Find nearby &rarr;</span>
+        </a>
+        <a href="#" data-store="Albertsons" target="_blank" rel="noopener">
+          <span><strong>Albertsons</strong><small>Select regions</small></span><span class="go">Find nearby &rarr;</span>
+        </a>
+        <a href="#" data-store="Safeway" target="_blank" rel="noopener">
+          <span><strong>Safeway</strong><small>Select regions</small></span><span class="go">Find nearby &rarr;</span>
+        </a>
+        <a href="#" data-store="Walmart" target="_blank" rel="noopener">
+          <span><strong>Walmart</strong><small>Arizona only</small></span><span class="go">Find nearby &rarr;</span>
+        </a>
+      </div>
+      <p class="note">Limited-time milk. Availability varies by store, so it's a good idea to call ahead.</p>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+  <script>
+    // Each store button opens a Google Maps search for that store near the ZIP code.
+    (function () {
+      const zip = document.getElementById("zip");
+      const links = document.querySelectorAll("#stores a");
+      function update() {
+        const where = zip.value.trim() || "me";
+        links.forEach(function (a) {
+          const q = a.dataset.store + " near " + where;
+          a.href = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(q);
+        });
+      }
+      zip.addEventListener("input", update);
+      update();
+    })();
+  </script>
+</body>
+</html>

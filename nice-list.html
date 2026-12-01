@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Santa's Nice List | The North Pole Mission</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&display=swap">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="niceBar"></div>
+
+  <main class="frame narrow">
+    <h1 class="page-title">Santa's Nice List</h1>
+    <p class="sub">These kids completed their missions!</p>
+
+    <section class="paper">
+      <h2>&#127877; The Nice List</h2>
+      <ol id="names"></ol>
+    </section>
+    <p class="count" id="count"></p>
+  </main>
+
+  <script src="script.js"></script>
+  <script>
+    // ADD YOUR NAMES HERE (these are just examples - replace them):
+    const NAMES = [
+      "Emma",
+      "Noah",
+      "Olivia",
+      "Liam",
+      "Ava",
+      "Mason",
+      "Sophia",
+      "Lucas"
+    ];
+
+    const ol = document.getElementById("names");
+    NAMES.forEach(function (n) {
+      const li = document.createElement("li");
+      li.textContent = n;
+      ol.appendChild(li);
+    });
+    document.getElementById("count").textContent =
+      NAMES.length + (NAMES.length === 1 ? " name" : " names") + " on the list so far";
+  </script>
+</body>
+</html>
